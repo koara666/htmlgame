@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群岛漂流记</title>
+<meta name="claude:search" content="群岛漂流记 (Archipelago Drifter) is a playable 3D open-world adventure game in the browser. The player controls a castaway in third person who runs, climbs, swims, sails a raft and glides between five large islands, gathers resources, crafts gear, fights monsters and four bosses in any order. Bright low-poly islands on a turquoise sea with a day and night cycle. Similar to Zelda-style survival exploration games.">
+<style>
+:root{color-scheme:dark;--ink:#0b2c38;--panel:#0e3a49f2;--line:#2f6a7a;--sun:#ffd34e;--coral:#ff6b4a;--text:#f3fbfb;--dim:#a9cdd3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#7fcbe0;color:var(--text);font:16px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+canvas{display:block}#gl,#ov{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#ov{pointer-events:none}
+h1{font-family:"YouYuan","Yuanti SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:800;line-height:1.05}h1,h2{margin:0;line-height:1.1}
+button{font:inherit;color:inherit;min-height:44px;border:0;border-radius:10px;padding:8px 18px;background:#1c5a6c;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:#277086}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--coral);font-weight:700;font-size:18px;padding:10px 32px}button.main:hover{background:#ff8266}
+.fxl{position:fixed;inset:0;pointer-events:none;opacity:0}
+#vig{background:radial-gradient(ellipse,transparent 45%,#c9251acc)}#cold{background:radial-gradient(ellipse,transparent 45%,#c7efffd0);transition:opacity .5s}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 1px 3px #0b2c38cc}#hud button{pointer-events:auto;text-shadow:none}
+#tl{position:absolute;left:16px;top:14px;display:grid;gap:6px;justify-items:start}
+.bar{height:15px;background:#0b2c38b8;border-radius:8px;overflow:hidden;border:2px solid #0b2c38}.bar i{display:block;height:100%;transform-origin:left;background:var(--coral)}
+#stW{height:11px}#stW i{background:var(--sun)}#stW.low i{background:#9aa}
+#goal{text-align:left;background:#0e3a49b8;padding:7px 14px;margin-top:4px;max-width:min(300px,54vw);line-height:1.35}#goal b{display:block;font-size:15px}#goal span{font-size:14px;color:#d5eaec}#goal small{font-size:13px;color:var(--dim)}
+#tr{position:absolute;right:14px;top:12px;text-align:right}#mini{width:156px;height:156px}#clock{font-size:14px;font-variant-numeric:tabular-nums;text-align:center;width:156px}
+#toasts{position:absolute;right:16px;top:212px;display:grid;gap:5px;justify-items:end;font-size:15px}#toasts div{background:#0e3a49d0;border-radius:8px;padding:4px 12px;max-width:min(330px,60vw)}
+#ban{position:absolute;left:0;right:0;top:19%;text-align:center;opacity:0;transition:opacity .5s;display:grid;gap:6px;padding:0 20px}#ban b{font-size:clamp(28px,5vw,46px);line-height:1.1}#ban span{font-size:17px}
+#bossUi{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(440px,42vw);text-align:center;font-weight:700}#bossUi .bar i{background:#d85bd0}
+#prompt{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);background:#0e3a49e8;padding:6px 18px 6px 8px;display:flex;gap:10px;align-items:center;white-space:nowrap}kbd{font:inherit;font-weight:700;font-size:14px;background:var(--text);color:var(--ink);border-radius:6px;padding:2px 9px}
+#slots{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}#slots button,#slots div{background:#0e3a49c8;border-radius:10px;padding:6px 12px;font-size:14px;display:flex;gap:7px;align-items:center;min-height:44px}
+#stick{display:none;position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff2b;border:2px solid #ffffff70}#knob{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fffc}
+#pad{display:none}body.touch #pad{display:block}#pad button{position:absolute;border-radius:50%;width:62px;height:62px;padding:0;background:#0e3a49b8;border:2px solid #ffffff90;font-size:15px;touch-action:none}
+#tAtk{right:20px;bottom:88px;width:82px!important;height:82px!important;background:#ff6b4ad8!important;font-weight:700}#tJump{right:112px;bottom:78px}#tRoll{right:100px;bottom:148px}#tBow{right:30px;bottom:180px}#tRaft{right:182px;bottom:78px}
+body.touch kbd,body.touch #slRaft,body.touch #slArr kbd,body.touch #goal small{display:none}
+.wrap{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b2c3880;overflow:auto}
+.pan{background:var(--panel);border-radius:18px;padding:22px 24px;width:min(980px,100%);max-height:100%;overflow:auto;position:relative}.pan h2{font-size:30px;margin-bottom:14px}.pan p{margin:0 0 12px;max-width:44em}
+.x{position:absolute;right:16px;top:16px}
+.cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px}
+#items{list-style:none;margin:0;padding:0}#items li{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.cards button{display:grid;gap:3px;text-align:left;align-content:start;padding:11px 14px;line-height:1.35}.cards b{font-size:17px}.cards span{font-size:14px;color:#d5eaec}.cards em{font-style:normal;font-size:14px;display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--sun)}.cards i{font-style:normal}.cards .no{color:#ff9c86}.own{background:#17495a}
+.mapg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}#mapC{width:100%;max-width:min(620px,74vh);aspect-ratio:1;border-radius:12px;cursor:pointer}
+#goalList{display:grid;gap:7px}#goalList button{text-align:left;line-height:1.35;padding:8px 13px}#goalList b{display:block}#goalList span{font-size:14px;color:#d5eaec}#goalList .on{background:#2b8294;box-shadow:inset 0 0 0 2px #7df0ff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:7px 20px;margin:0 0 18px;font-size:15px}.keys div{display:flex;gap:9px;align-items:center}
+#talk{position:fixed;left:50%;bottom:5%;transform:translateX(-50%);width:min(680px,calc(100% - 32px));text-align:left;background:var(--panel);padding:16px 22px;border-radius:16px;font-size:18px}#tkName{color:var(--sun);font-weight:700;display:block;font-size:16px}#talk small{color:var(--dim);font-size:14px}
+#title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:clamp(28px,9vh,90px) 18px clamp(26px,7vh,64px);background:linear-gradient(#0b2c3855,transparent 40%,transparent 60%,#0b2c3890)}
+#title h1{font-size:clamp(50px,11vw,112px);text-shadow:0 5px 0 #0b2c38}#title p{margin:12px 0 0;font-size:18px;text-shadow:0 1px 5px #0b2c38}
+.cent{text-align:center;width:min(560px,100%)}.cent .row{justify-content:center}.cent p{margin-inline:auto}
+@media(max-width:720px){.cols,.mapg{grid-template-columns:minmax(0,1fr)}#items{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}#mini{width:106px;height:106px}#clock{width:106px}#toasts{top:150px}#bossUi{top:150px;width:62vw}.pan{padding:18px 16px}#hpW,#stW{max-width:46vw}#slots{left:12px;right:12px;justify-content:center;gap:6px}#prompt{bottom:33%}}
+@media(max-height:480px){#toasts{top:140px}#mini{width:100px;height:100px}#clock{width:100px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="游戏画面：三维群岛"></canvas><canvas id="ov"></canvas>
+<div class="fxl" id="vig"></div><div class="fxl" id="cold"></div>
+<div id="hud" hidden>
+  <div id="tl"><div class="bar" id="hpW" role="img" aria-label="生命"><i id="hpB"></i></div><div class="bar" id="stW" role="img" aria-label="体力"><i id="stB"></i></div>
+    <button id="goal"><b id="gT"></b><span id="gS"></span><br><small>T 切换目标</small></button></div>
+  <div id="tr"><canvas id="mini" width="312" height="312"></canvas><div id="clock"></div></div>
+  <div id="toasts" role="status"></div><div id="ban"></div>
+  <div id="bossUi" hidden><span id="bossN"></span><div class="bar"><i id="bossB"></i></div></div>
+  <button id="prompt" hidden><kbd>E</kbd><span id="prLab"></span></button>
+  <div id="slots"><button id="slPot"><kbd>Q</kbd>药水 <b id="nPot"></b></button><div id="slArr"><kbd>F</kbd>箭 <b id="nArr"></b></div><div id="slRaft"><kbd>R</kbd>木筏</div><button id="slBag"><kbd>Tab</kbd>背包</button><button id="slMap"><kbd>M</kbd>地图</button><button id="slMenu"><kbd>P</kbd>菜单</button></div>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="pad"><button id="tAtk">攻击</button><button id="tJump">跳</button><button id="tRoll">翻滚</button><button id="tBow">射箭</button><button id="tRaft">木筏</button></div>
+</div>
+<button id="talk" hidden><span id="tkName"></span><span id="tkText"></span><br><small>点击或按 E 继续</small></button>
+<div class="wrap" id="bag" hidden><section class="pan"><button class="x">关闭</button><h2>背包与制作</h2><p id="gear"></p><div class="cols"><ul id="items"></ul><div class="cards" id="recipes"></div></div></section></div>
+<div class="wrap" id="shop" hidden><section class="pan" style="max-width:640px"><button class="x">关闭</button><h2>沙罗的货摊</h2><p>“钱在这儿没用，拿东西换。石钟的事？听声辨高低，矮的先响。”</p><div class="cards" id="goods"></div></section></div>
+<div class="wrap" id="map" hidden><section class="pan"><button class="x">关闭</button><h2>地图</h2><div class="mapg"><canvas id="mapC" width="1240" height="1240"></canvas><div><p>点橙色圆点可传送到点燃过的营火。下面的目标没有先后，点一个就会追踪它。</p><div id="goalList"></div></div></div></section></div>
+<div class="wrap" id="pause" hidden><section class="pan" style="max-width:760px"><h2>歇一会儿</h2>
+  <div class="keys"><div><kbd>WASD</kbd>移动、攀爬、驾船</div><div><kbd>鼠标</kbd>转动视角（或方向键）</div><div><kbd>左键 / J</kbd>攻击、砍树、采矿</div><div><kbd>右键 / K</kbd>翻滚闪避</div><div><kbd>空格</kbd>跳，空中再按可滑翔</div><div><kbd>Shift</kbd>冲刺</div><div><kbd>E</kbd>互动、采摘、上下船</div><div><kbd>F</kbd>射箭</div><div><kbd>Q</kbd>喝药水</div><div><kbd>R</kbd>唤来木筏</div><div><kbd>T</kbd>切换目标</div><div><kbd>M / Tab</kbd>地图、背包</div></div>
+  <div class="row"><button class="main" id="bResume">继续</button><button id="bMute"></button><button id="bQual">画质：高</button><button id="bTitle">保存并回到标题</button></div></section></div>
+<div class="wrap" id="dead" hidden><section class="pan cent"><h2>你倒下了</h2><p>东西都还在，回到最近休息过的营火。</p><div class="row"><button class="main" id="bResp">在营火旁醒来</button></div></section></div>
+<div class="wrap" id="end" hidden><section class="pan cent"><h2>火山睡着了</h2><p id="endTxt"></p><div class="row"><button class="main" id="bGo">继续探索</button></div></section></div>
+<section id="title"><div><h1>群岛漂流记</h1><p>五座岛，一片海，先去哪儿随你</p></div><div><p id="loadTxt">正在升起岛屿……</p><div class="row" id="menuBtns" hidden style="justify-content:center"><button id="bCont" hidden>继续旅程</button><button class="main" id="bNew">开始漂流</button></div></div></section>
+<script src="engine.js"></script><script src="world.js"></script><script src="models.js"></script><script src="game.js"></script>
+</body>
+</html>
