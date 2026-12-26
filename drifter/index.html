@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>群岛</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23f3c98b%27/%3E%3Cpath d=%27M0 18q8-5 16 0t16 0a16 16 0 0 1-32 0%27 fill=%27%231f8a9c%27/%3E%3C/svg%3E">
+<style>html,body{overscroll-behavior:none;background:#0d2230;height:100%;margin:0;font-family:Microsoft YaHei UI,PingFang SC,sans-serif;overflow:hidden}canvas{touch-action:none;display:block}#boot{z-index:50;box-sizing:border-box;color:#fff6e4;text-align:center;cursor:progress;background:#0d2230fe;align-content:space-between;justify-items:center;padding:11vh 0 9vh;transition:opacity .8s,visibility 0s .8s;display:grid;position:fixed;inset:0}#boot.off{opacity:0;visibility:hidden;pointer-events:none}#boot h1{letter-spacing:.28em;text-indent:.28em;margin:0;font:500 clamp(44px,6vw,84px)/1.1 STKaiti,KaiTi,Songti SC,serif}#boot p{letter-spacing:.2em;text-indent:.2em;margin:0;font-size:16px;line-height:1.5}#boot .now p{display:none}#boot .sea{width:min(420px,70vw);height:44px;margin:0 auto 14px;position:relative}#boot .line{background:#fff0d238;border-radius:2px;height:3px;position:absolute;bottom:0;left:0;right:0;overflow:hidden}#boot .line i{transform-origin:0;will-change:transform;background:#f2c77c;transition:transform .5s ease-out;position:absolute;inset:0;transform:scaleX(0)}#boot .boat{will-change:transform;transition:transform .5s ease-out;position:absolute;inset:0}#boot .boat svg{transform-origin:50% 90%;will-change:transform;width:34px;height:34px;animation:1.5s ease-in-out infinite alternate bob;position:absolute;bottom:2px;left:-17px}@keyframes bob{0%{transform:rotate(-7deg)}to{transform:translateY(-3px)rotate(7deg)}}#boot .bad{display:none}#boot.fail{cursor:default}#boot.fail .bad{display:block}#boot.fail .now,#boot.fail .sea{display:none}#boot button{color:#22333b;cursor:pointer;background:#f2c77c;border:0;border-radius:22px;margin-top:16px;padding:10px 30px;font:600 16px/1.5 inherit}#boot button:hover{background:#ffd994}#boot button:focus-visible{outline-offset:3px;outline:2px solid #fff6e4}@media (prefers-reduced-motion:reduce){#boot .boat svg{animation-duration:4s}}</style>  <script type="module" crossorigin src="./assets/index-BAaFImbr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKIWdrem.css">
+</head>
+<body><div id="boot"><h1>群岛</h1><div><div class="now"><div class="sea"><div class="boat"><svg viewBox="0 0 34 34"><path d="M16 3v20H6Q13 14 16 3Z" fill="#fff6e4"/><path d="M18 7q8 7 8 16h-8Z" fill="#f2c77c"/><path d="M3 25h28q-3 7-8 7H11q-5 0-8-7Z" fill="#c9824e"/></svg></div><div class="line"><i></i></div></div><p>下载资源</p></div><div class="bad"><p></p><button>重新载入</button></div></div></div>
+<script>
+// 载入进度。写在页面里而不是打包文件里：打包文件下载失败时也要能提示。main.ts 按真实阶段调用 at()，完成时调用 done()
+(() => {
+  // 网站上打开就是主岛；手机没有键鼠，直接说明，不下载
+  if (location.hostname.endsWith('.github.io') && !/[?&]island/.test(location.search)) history.replaceState(null, '', '?island' + location.search.replace('?', '&'));
+  const phone = matchMedia('(hover: none) and (pointer: coarse)').matches;
+  const el = document.getElementById('boot'), q = s => el.querySelector(s), line = q('.line i'), boat = q('.boat'), now = q('.now p'), bad = q('.bad p'); let p = 0, over = false, seen = 0, quiet = 0, broke = false;
+  const fail = t => { if (!over) { bad.textContent = t; el.classList.add('fail'); } };
+  const B = window.__boot = {
+    at(text, k) { quiet = 0; if (text !== now.textContent) now.textContent = text; if (k > p) { p = Math.min(1, k); line.style.transform = `scaleX(${p})`; boat.style.transform = `translateX(${p * 100}%)`; } },
+    done() { over = true; clearInterval(timer); el.classList.remove('fail'); el.classList.add('off'); },
+  };
+  if (phone) { fail('请用电脑打开'); over = true; q('button').remove(); window.stop(); return; }
+  q('button').addEventListener('click', () => location.reload());
+  addEventListener('error', e => { if (over) return; if (e.target?.tagName === 'SCRIPT') fail('载入失败'); else if (e.target === window) broke = true; }, true);
+  addEventListener('unhandledrejection', () => { broke = true; });
+  // 出过错且 4 秒没有进展才算失败（小错误不打断）；切到后台的时间不计，那时浏览器本来就暂停了画面
+  const timer = setInterval(() => { if (document.hidden) return; seen += .5; quiet += .5; if (broke && quiet > 4) fail('载入失败'); else if (quiet > 120 || seen > 480) fail('载入超时'); }, 500);
+})();
+</script><div id="ui"></div></body></html>

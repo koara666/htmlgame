@@ -1,0 +1,2201 @@
+{
+ "version": 1,
+ "note": "帧以 60 fps 计；招式类片段的播放时间 = 状态帧 t/60，直接与 data/moves.ts、data/foes.ts 对齐。speed 为该循环动画在角色 scale 下的自然前进速度 m/s，播放倍率 = 实际速度 / speed。全部为原地动画。reach 是命中帧里剑尖/杖头/钳尖/拳面离身体中心的最大水平距离（米，不含 steps 位移）；tip 逐帧为 [帧, 水平距离, 离地高度, 偏角°]。",
+ "clips": {
+  "idle": {
+   "file": "anims.glb",
+   "clip": "idle",
+   "loop": true,
+   "frames": 150,
+   "duration": 2.5
+  },
+  "idle_combat": {
+   "file": "anims.glb",
+   "clip": "idle_combat",
+   "loop": true,
+   "frames": 100,
+   "duration": 1.6667
+  },
+  "walk": {
+   "file": "anims.glb",
+   "clip": "walk",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0,
+   "speed": 2.3
+  },
+  "run": {
+   "file": "anims.glb",
+   "clip": "run",
+   "loop": true,
+   "frames": 56,
+   "duration": 0.9333,
+   "speed": 5.4
+  },
+  "sprint": {
+   "file": "anims.glb",
+   "clip": "sprint",
+   "loop": true,
+   "frames": 40,
+   "duration": 0.6667,
+   "speed": 8.05
+  },
+  "run_l": {
+   "file": "anims.glb",
+   "clip": "run_l",
+   "loop": true,
+   "frames": 56,
+   "duration": 0.9333,
+   "speed": 5.4
+  },
+  "run_r": {
+   "file": "anims.glb",
+   "clip": "run_r",
+   "loop": true,
+   "frames": 56,
+   "duration": 0.9333,
+   "speed": 5.4
+  },
+  "walk_b": {
+   "file": "anims.glb",
+   "clip": "walk_b",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0,
+   "speed": -2.3
+  },
+  "jump_start": {
+   "file": "anims.glb",
+   "clip": "jump_start",
+   "loop": false,
+   "frames": 14,
+   "duration": 0.2333
+  },
+  "jump_loop": {
+   "file": "anims.glb",
+   "clip": "jump_loop",
+   "loop": true,
+   "frames": 150,
+   "duration": 2.5
+  },
+  "land": {
+   "file": "anims.glb",
+   "clip": "land",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3
+  },
+  "land_soft": {
+   "file": "anims.glb",
+   "clip": "land_soft",
+   "loop": false,
+   "frames": 12,
+   "duration": 0.2
+  },
+  "roll": {
+   "file": "anims.glb",
+   "clip": "roll",
+   "loop": false,
+   "frames": 26,
+   "duration": 0.4333,
+   "invuln": [
+    0,
+    15
+   ]
+  },
+  "roll_long": {
+   "file": "anims.glb",
+   "clip": "roll_long",
+   "loop": false,
+   "frames": 34,
+   "duration": 0.5667,
+   "invuln": [
+    0,
+    15
+   ]
+  },
+  "dodge_back": {
+   "file": "anims.glb",
+   "clip": "dodge_back",
+   "loop": false,
+   "frames": 26,
+   "duration": 0.4333
+  },
+  "light1": {
+   "file": "anims.glb",
+   "clip": "light1",
+   "loop": false,
+   "frames": 34,
+   "duration": 0.5667,
+   "contact": [
+    0.15,
+    0.2167
+   ],
+   "contactFrames": [
+    9,
+    13
+   ],
+   "reach": 1.79,
+   "tip": [
+    [
+     9,
+     1.22,
+     0.96,
+     66
+    ],
+    [
+     10,
+     1.33,
+     0.86,
+     40
+    ],
+    [
+     11,
+     1.56,
+     0.75,
+     8
+    ],
+    [
+     12,
+     1.76,
+     0.6,
+     -28
+    ],
+    [
+     13,
+     1.79,
+     0.46,
+     -60
+    ]
+   ]
+  },
+  "light2": {
+   "file": "anims.glb",
+   "clip": "light2",
+   "loop": false,
+   "frames": 34,
+   "duration": 0.5667,
+   "contact": [
+    0.1333,
+    0.2
+   ],
+   "contactFrames": [
+    8,
+    12
+   ],
+   "reach": 1.74,
+   "tip": [
+    [
+     8,
+     1.74,
+     0.35,
+     -82
+    ],
+    [
+     9,
+     1.74,
+     0.51,
+     -46
+    ],
+    [
+     10,
+     1.61,
+     0.79,
+     -4
+    ],
+    [
+     11,
+     1.48,
+     0.98,
+     40
+    ],
+    [
+     12,
+     1.43,
+     1.15,
+     72
+    ]
+   ]
+  },
+  "light3": {
+   "file": "anims.glb",
+   "clip": "light3",
+   "loop": false,
+   "frames": 40,
+   "duration": 0.6667,
+   "contact": [
+    0.1833,
+    0.25
+   ],
+   "contactFrames": [
+    11,
+    15
+   ],
+   "reach": 1.77,
+   "tip": [
+    [
+     11,
+     1.07,
+     2.43,
+     -33
+    ],
+    [
+     12,
+     1.54,
+     1.89,
+     -17
+    ],
+    [
+     13,
+     1.77,
+     1.25,
+     -8
+    ],
+    [
+     14,
+     1.77,
+     0.7,
+     2
+    ],
+    [
+     15,
+     1.7,
+     0.35,
+     10
+    ]
+   ]
+  },
+  "light4": {
+   "file": "anims.glb",
+   "clip": "light4",
+   "loop": false,
+   "frames": 52,
+   "duration": 0.8667,
+   "contact": [
+    0.25,
+    0.35
+   ],
+   "contactFrames": [
+    15,
+    21
+   ],
+   "reach": 1.53,
+   "tip": [
+    [
+     15,
+     1.13,
+     0.36,
+     149
+    ],
+    [
+     16,
+     1.23,
+     0.51,
+     112
+    ],
+    [
+     17,
+     1.35,
+     0.7,
+     57
+    ],
+    [
+     18,
+     1.4,
+     0.79,
+     11
+    ],
+    [
+     19,
+     1.42,
+     0.78,
+     -34
+    ],
+    [
+     20,
+     1.46,
+     0.76,
+     -80
+    ],
+    [
+     21,
+     1.53,
+     0.74,
+     -126
+    ]
+   ]
+  },
+  "charge_idle": {
+   "file": "anims.glb",
+   "clip": "charge_idle",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0
+  },
+  "charge_enter": {
+   "file": "anims.glb",
+   "clip": "charge_enter",
+   "loop": false,
+   "frames": 12,
+   "duration": 0.2
+  },
+  "dash": {
+   "file": "anims.glb",
+   "clip": "dash",
+   "loop": false,
+   "frames": 40,
+   "duration": 0.6667,
+   "contact": [
+    0.1333,
+    0.2333
+   ],
+   "contactFrames": [
+    8,
+    14
+   ],
+   "reach": 1.92,
+   "tip": [
+    [
+     8,
+     1.32,
+     1.06,
+     -14
+    ],
+    [
+     9,
+     1.55,
+     1.06,
+     -11
+    ],
+    [
+     10,
+     1.75,
+     1.06,
+     -8
+    ],
+    [
+     11,
+     1.88,
+     1.05,
+     -7
+    ],
+    [
+     12,
+     1.92,
+     1.05,
+     -6
+    ],
+    [
+     13,
+     1.92,
+     1.05,
+     -6
+    ],
+    [
+     14,
+     1.92,
+     1.05,
+     -6
+    ]
+   ]
+  },
+  "art_frost": {
+   "file": "anims.glb",
+   "clip": "art_frost",
+   "loop": false,
+   "frames": 42,
+   "duration": 0.7,
+   "contact": [
+    0.1333,
+    0.2333
+   ],
+   "contactFrames": [
+    8,
+    14
+   ],
+   "reach": 1.96,
+   "tip": [
+    [
+     8,
+     1.32,
+     1.07,
+     -14
+    ],
+    [
+     9,
+     1.57,
+     1.06,
+     -10
+    ],
+    [
+     10,
+     1.79,
+     1.06,
+     -8
+    ],
+    [
+     11,
+     1.91,
+     1.05,
+     -7
+    ],
+    [
+     12,
+     1.96,
+     1.05,
+     -6
+    ],
+    [
+     13,
+     1.96,
+     1.05,
+     -6
+    ],
+    [
+     14,
+     1.95,
+     1.05,
+     -6
+    ]
+   ]
+  },
+  "art_fire": {
+   "file": "anims.glb",
+   "clip": "art_fire",
+   "loop": false,
+   "frames": 46,
+   "duration": 0.7667,
+   "contact": [
+    0.1833,
+    0.3167
+   ],
+   "contactFrames": [
+    11,
+    19
+   ],
+   "reach": 1.66,
+   "tip": [
+    [
+     11,
+     1.23,
+     0.61,
+     175
+    ],
+    [
+     12,
+     1.27,
+     0.72,
+     154
+    ],
+    [
+     13,
+     1.33,
+     0.88,
+     118
+    ],
+    [
+     14,
+     1.39,
+     0.98,
+     70
+    ],
+    [
+     15,
+     1.45,
+     0.98,
+     15
+    ],
+    [
+     16,
+     1.5,
+     0.97,
+     -41
+    ],
+    [
+     17,
+     1.57,
+     0.96,
+     -95
+    ],
+    [
+     18,
+     1.62,
+     0.94,
+     -143
+    ],
+    [
+     19,
+     1.66,
+     0.93,
+     180
+    ]
+   ]
+  },
+  "air": {
+   "file": "anims.glb",
+   "clip": "air",
+   "loop": false,
+   "frames": 60,
+   "duration": 1.0,
+   "contact": [
+    0.1333,
+    0.25
+   ],
+   "contactFrames": [
+    8,
+    15
+   ],
+   "reach": 1.57,
+   "tip": [
+    [
+     8,
+     0.46,
+     2.65,
+     -2
+    ],
+    [
+     9,
+     0.85,
+     2.48,
+     -1
+    ],
+    [
+     10,
+     1.37,
+     1.95,
+     -3
+    ],
+    [
+     11,
+     1.54,
+     1.54,
+     -4
+    ],
+    [
+     12,
+     1.57,
+     1.18,
+     -5
+    ],
+    [
+     13,
+     1.44,
+     0.52,
+     -10
+    ],
+    [
+     14,
+     1.08,
+     -0.01,
+     -18
+    ],
+    [
+     15,
+     0.86,
+     -0.19,
+     -24
+    ]
+   ]
+  },
+  "execute": {
+   "file": "anims.glb",
+   "clip": "execute",
+   "loop": false,
+   "frames": 74,
+   "duration": 1.2333,
+   "contact": [
+    0.7667,
+    0.7833
+   ],
+   "contactFrames": [
+    46,
+    47
+   ],
+   "reach": 1.57,
+   "tip": [
+    [
+     46,
+     1.57,
+     1.29,
+     -12
+    ],
+    [
+     47,
+     1.57,
+     1.02,
+     -13
+    ]
+   ]
+  },
+  "guard": {
+   "file": "anims.glb",
+   "clip": "guard",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0
+  },
+  "guard_enter": {
+   "file": "anims.glb",
+   "clip": "guard_enter",
+   "loop": false,
+   "frames": 8,
+   "duration": 0.1333
+  },
+  "guard_hit": {
+   "file": "anims.glb",
+   "clip": "guard_hit",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3
+  },
+  "parry": {
+   "file": "anims.glb",
+   "clip": "parry",
+   "loop": false,
+   "frames": 22,
+   "duration": 0.3667
+  },
+  "cast_enter": {
+   "file": "anims.glb",
+   "clip": "cast_enter",
+   "loop": false,
+   "frames": 10,
+   "duration": 0.1667
+  },
+  "cast_loop": {
+   "file": "anims.glb",
+   "clip": "cast_loop",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0
+  },
+  "cast_shoot": {
+   "file": "anims.glb",
+   "clip": "cast_shoot",
+   "loop": false,
+   "frames": 14,
+   "duration": 0.2333,
+   "contact": [
+    0.0,
+    0.0333
+   ],
+   "contactFrames": [
+    0,
+    2
+   ]
+  },
+  "cast_field": {
+   "file": "anims.glb",
+   "clip": "cast_field",
+   "loop": false,
+   "frames": 28,
+   "duration": 0.4667,
+   "contact": [
+    0.2167,
+    0.25
+   ],
+   "contactFrames": [
+    13,
+    15
+   ]
+  },
+  "cast_throw": {
+   "file": "anims.glb",
+   "clip": "cast_throw",
+   "loop": false,
+   "frames": 15,
+   "duration": 0.25,
+   "contact": [
+    0.0167,
+    0.05
+   ],
+   "contactFrames": [
+    1,
+    3
+   ]
+  },
+  "cast_push": {
+   "file": "anims.glb",
+   "clip": "cast_push",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0
+  },
+  "cast_low": {
+   "file": "anims.glb",
+   "clip": "cast_low",
+   "loop": false,
+   "frames": 28,
+   "duration": 0.4667,
+   "contact": [
+    0.2167,
+    0.25
+   ],
+   "contactFrames": [
+    13,
+    15
+   ]
+  },
+  "hit": {
+   "file": "anims.glb",
+   "clip": "hit",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3
+  },
+  "down": {
+   "file": "anims.glb",
+   "clip": "down",
+   "loop": false,
+   "frames": 50,
+   "duration": 0.8333
+  },
+  "getup": {
+   "file": "anims.glb",
+   "clip": "getup",
+   "loop": false,
+   "frames": 36,
+   "duration": 0.6
+  },
+  "death": {
+   "file": "anims.glb",
+   "clip": "death",
+   "loop": false,
+   "frames": 110,
+   "duration": 1.8333
+  },
+  "counter": {
+   "file": "anims.glb",
+   "clip": "counter",
+   "loop": false,
+   "frames": 44,
+   "duration": 0.7333,
+   "contact": [
+    0.1333,
+    0.2167
+   ],
+   "contactFrames": [
+    8,
+    13
+   ],
+   "reach": 1.87,
+   "tip": [
+    [
+     8,
+     1.13,
+     1.0,
+     84
+    ],
+    [
+     9,
+     1.21,
+     0.95,
+     54
+    ],
+    [
+     10,
+     1.46,
+     0.9,
+     18
+    ],
+    [
+     11,
+     1.73,
+     0.84,
+     -20
+    ],
+    [
+     12,
+     1.87,
+     0.79,
+     -58
+    ],
+    [
+     13,
+     1.8,
+     0.72,
+     -90
+    ]
+   ]
+  },
+  "art_bolt": {
+   "file": "anims.glb",
+   "clip": "art_bolt",
+   "loop": false,
+   "frames": 40,
+   "duration": 0.6667,
+   "contact": [
+    0.1333,
+    0.2167
+   ],
+   "contactFrames": [
+    8,
+    13
+   ],
+   "reach": 1.89,
+   "tip": [
+    [
+     8,
+     1.14,
+     1.04,
+     78
+    ],
+    [
+     9,
+     1.23,
+     1.0,
+     50
+    ],
+    [
+     10,
+     1.47,
+     0.93,
+     16
+    ],
+    [
+     11,
+     1.73,
+     0.86,
+     -18
+    ],
+    [
+     12,
+     1.89,
+     0.81,
+     -50
+    ],
+    [
+     13,
+     1.87,
+     0.75,
+     -80
+    ]
+   ]
+  },
+  "heavy": {
+   "file": "anims.glb",
+   "clip": "heavy",
+   "loop": false,
+   "frames": 48,
+   "duration": 0.8,
+   "contact": [
+    0.1333,
+    0.2167
+   ],
+   "contactFrames": [
+    8,
+    13
+   ],
+   "reach": 1.97,
+   "tip": [
+    [
+     8,
+     1.09,
+     2.36,
+     38
+    ],
+    [
+     9,
+     1.56,
+     1.92,
+     14
+    ],
+    [
+     10,
+     1.89,
+     1.31,
+     -8
+    ],
+    [
+     11,
+     1.97,
+     0.87,
+     -20
+    ],
+    [
+     12,
+     1.9,
+     0.46,
+     -34
+    ],
+    [
+     13,
+     1.77,
+     0.19,
+     -45
+    ]
+   ]
+  },
+  "ultimate_tide": {
+   "file": "anims.glb",
+   "clip": "ultimate_tide",
+   "loop": false,
+   "frames": 180,
+   "duration": 3.0,
+   "beats": [
+    44,
+    78,
+    118,
+    150
+   ]
+  },
+  "ultimate_meteor": {
+   "file": "anims.glb",
+   "clip": "ultimate_meteor",
+   "loop": false,
+   "frames": 50,
+   "duration": 0.8333,
+   "beats": [
+    46
+   ]
+  },
+  "ultimate_zero": {
+   "file": "anims.glb",
+   "clip": "ultimate_zero",
+   "loop": false,
+   "frames": 56,
+   "duration": 0.9333,
+   "beats": [
+    40
+   ]
+  },
+  "ultimate_thunder": {
+   "file": "anims.glb",
+   "clip": "ultimate_thunder",
+   "loop": false,
+   "frames": 40,
+   "duration": 0.6667,
+   "beats": [
+    28
+   ]
+  },
+  "idle_thunder": {
+   "file": "anims.glb",
+   "clip": "idle_thunder",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0
+  },
+  "raider_idle": {
+   "file": "anims.glb",
+   "clip": "raider_idle",
+   "loop": true,
+   "frames": 120,
+   "duration": 2.0,
+   "who": "raider"
+  },
+  "raider_walk": {
+   "file": "anims.glb",
+   "clip": "raider_walk",
+   "loop": true,
+   "frames": 52,
+   "duration": 0.8667,
+   "speed": 2.31,
+   "who": "raider"
+  },
+  "raider_run": {
+   "file": "anims.glb",
+   "clip": "raider_run",
+   "loop": true,
+   "frames": 50,
+   "duration": 0.8333,
+   "speed": 5.08,
+   "who": "raider"
+  },
+  "raider_strafe_l": {
+   "file": "anims.glb",
+   "clip": "raider_strafe_l",
+   "loop": true,
+   "frames": 44,
+   "duration": 0.7333,
+   "speed": 2.6,
+   "who": "raider"
+  },
+  "raider_strafe_r": {
+   "file": "anims.glb",
+   "clip": "raider_strafe_r",
+   "loop": true,
+   "frames": 44,
+   "duration": 0.7333,
+   "speed": 2.68,
+   "who": "raider"
+  },
+  "raider_chop": {
+   "file": "anims.glb",
+   "clip": "raider_chop",
+   "loop": false,
+   "frames": 84,
+   "duration": 1.4,
+   "contact": [
+    0.6667,
+    0.75
+   ],
+   "contactFrames": [
+    40,
+    45
+   ],
+   "who": "raider",
+   "tell": 28,
+   "reach": 1.5,
+   "tip": [
+    [
+     40,
+     0.5,
+     2.29,
+     -27
+    ],
+    [
+     41,
+     0.9,
+     2.02,
+     -13
+    ],
+    [
+     42,
+     1.17,
+     1.79,
+     -9
+    ],
+    [
+     43,
+     1.39,
+     1.26,
+     -6
+    ],
+    [
+     44,
+     1.5,
+     0.76,
+     -3
+    ],
+    [
+     45,
+     1.48,
+     0.55,
+     -2
+    ]
+   ]
+  },
+  "raider_swipes": {
+   "file": "anims.glb",
+   "clip": "raider_swipes",
+   "loop": false,
+   "frames": 108,
+   "duration": 1.8,
+   "contact": [
+    0.6167,
+    0.7
+   ],
+   "contactFrames": [
+    37,
+    42
+   ],
+   "who": "raider",
+   "tell": 26,
+   "contact2": [
+    1.1333,
+    1.2167
+   ],
+   "reach": 1.49,
+   "tip": [
+    [
+     37,
+     1.04,
+     1.13,
+     59
+    ],
+    [
+     38,
+     1.21,
+     1.09,
+     31
+    ],
+    [
+     39,
+     1.27,
+     1.04,
+     17
+    ],
+    [
+     40,
+     1.33,
+     1.02,
+     5
+    ],
+    [
+     41,
+     1.26,
+     0.98,
+     -11
+    ],
+    [
+     42,
+     1.24,
+     0.95,
+     -19
+    ],
+    [
+     68,
+     1.2,
+     1.27,
+     -51
+    ],
+    [
+     69,
+     1.3,
+     1.24,
+     -25
+    ],
+    [
+     70,
+     1.4,
+     1.2,
+     -12
+    ],
+    [
+     71,
+     1.49,
+     1.16,
+     1
+    ],
+    [
+     72,
+     1.47,
+     1.12,
+     21
+    ],
+    [
+     73,
+     1.43,
+     1.11,
+     31
+    ]
+   ]
+  },
+  "raider_lunge": {
+   "file": "anims.glb",
+   "clip": "raider_lunge",
+   "loop": false,
+   "frames": 96,
+   "duration": 1.6,
+   "contact": [
+    0.8,
+    0.95
+   ],
+   "contactFrames": [
+    48,
+    57
+   ],
+   "who": "raider",
+   "tell": 40,
+   "reach": 1.33,
+   "tip": [
+    [
+     48,
+     1.24,
+     1.35,
+     -36
+    ],
+    [
+     49,
+     1.3,
+     1.37,
+     -33
+    ],
+    [
+     50,
+     1.32,
+     1.35,
+     -31
+    ],
+    [
+     51,
+     1.32,
+     1.32,
+     -26
+    ],
+    [
+     52,
+     1.33,
+     1.27,
+     -21
+    ],
+    [
+     53,
+     1.32,
+     1.22,
+     -15
+    ],
+    [
+     54,
+     1.31,
+     1.16,
+     -9
+    ],
+    [
+     55,
+     1.32,
+     1.1,
+     -4
+    ],
+    [
+     56,
+     1.32,
+     1.05,
+     -1
+    ],
+    [
+     57,
+     1.32,
+     1.02,
+     0
+    ]
+   ]
+  },
+  "raider_hit": {
+   "file": "anims.glb",
+   "clip": "raider_hit",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3,
+   "who": "raider"
+  },
+  "raider_hit_heavy": {
+   "file": "anims.glb",
+   "clip": "raider_hit_heavy",
+   "loop": false,
+   "frames": 27,
+   "duration": 0.45,
+   "who": "raider"
+  },
+  "raider_parried": {
+   "file": "anims.glb",
+   "clip": "raider_parried",
+   "loop": false,
+   "frames": 42,
+   "duration": 0.7,
+   "who": "raider"
+  },
+  "raider_down": {
+   "file": "anims.glb",
+   "clip": "raider_down",
+   "loop": false,
+   "frames": 56,
+   "duration": 0.9333,
+   "who": "raider"
+  },
+  "raider_stagger": {
+   "file": "anims.glb",
+   "clip": "raider_stagger",
+   "loop": false,
+   "frames": 150,
+   "duration": 2.5,
+   "who": "raider"
+  },
+  "raider_death": {
+   "file": "anims.glb",
+   "clip": "raider_death",
+   "loop": false,
+   "frames": 72,
+   "duration": 1.2,
+   "who": "raider"
+  },
+  "raider_alert": {
+   "file": "anims.glb",
+   "clip": "raider_alert",
+   "loop": false,
+   "frames": 26,
+   "duration": 0.4333,
+   "who": "raider"
+  },
+  "tidecaller_idle": {
+   "file": "anims.glb",
+   "clip": "tidecaller_idle",
+   "loop": true,
+   "frames": 150,
+   "duration": 2.5,
+   "who": "tidecaller"
+  },
+  "tidecaller_walk": {
+   "file": "anims.glb",
+   "clip": "tidecaller_walk",
+   "loop": true,
+   "frames": 60,
+   "duration": 1.0,
+   "speed": 1.7,
+   "who": "tidecaller"
+  },
+  "tidecaller_run": {
+   "file": "anims.glb",
+   "clip": "tidecaller_run",
+   "loop": true,
+   "frames": 46,
+   "duration": 0.7667,
+   "speed": 4.65,
+   "who": "tidecaller"
+  },
+  "tidecaller_strafe_l": {
+   "file": "anims.glb",
+   "clip": "tidecaller_strafe_l",
+   "loop": true,
+   "frames": 50,
+   "duration": 0.8333,
+   "speed": 1.9,
+   "who": "tidecaller"
+  },
+  "tidecaller_strafe_r": {
+   "file": "anims.glb",
+   "clip": "tidecaller_strafe_r",
+   "loop": true,
+   "frames": 50,
+   "duration": 0.8333,
+   "speed": 1.99,
+   "who": "tidecaller"
+  },
+  "tidecaller_throw": {
+   "file": "anims.glb",
+   "clip": "tidecaller_throw",
+   "loop": false,
+   "frames": 88,
+   "duration": 1.4667,
+   "contact": [
+    0.8,
+    0.8333
+   ],
+   "contactFrames": [
+    48,
+    50
+   ],
+   "who": "tidecaller",
+   "tell": 40,
+   "reach": 1.19,
+   "tip": [
+    [
+     48,
+     1.15,
+     1.55,
+     -7
+    ],
+    [
+     49,
+     1.16,
+     1.49,
+     -6
+    ],
+    [
+     50,
+     1.19,
+     1.39,
+     -5
+    ]
+   ]
+  },
+  "tidecaller_geyser": {
+   "file": "anims.glb",
+   "clip": "tidecaller_geyser",
+   "loop": false,
+   "frames": 80,
+   "duration": 1.3333,
+   "contact": [
+    0.5667,
+    0.6
+   ],
+   "contactFrames": [
+    34,
+    36
+   ],
+   "who": "tidecaller",
+   "tell": 28
+  },
+  "tidecaller_hop": {
+   "file": "anims.glb",
+   "clip": "tidecaller_hop",
+   "loop": false,
+   "frames": 40,
+   "duration": 0.6667,
+   "who": "tidecaller",
+   "travel": [
+    10,
+    26
+   ]
+  },
+  "tidecaller_hit": {
+   "file": "anims.glb",
+   "clip": "tidecaller_hit",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3,
+   "who": "tidecaller"
+  },
+  "tidecaller_hit_heavy": {
+   "file": "anims.glb",
+   "clip": "tidecaller_hit_heavy",
+   "loop": false,
+   "frames": 27,
+   "duration": 0.45,
+   "who": "tidecaller"
+  },
+  "tidecaller_parried": {
+   "file": "anims.glb",
+   "clip": "tidecaller_parried",
+   "loop": false,
+   "frames": 42,
+   "duration": 0.7,
+   "who": "tidecaller"
+  },
+  "tidecaller_down": {
+   "file": "anims.glb",
+   "clip": "tidecaller_down",
+   "loop": false,
+   "frames": 56,
+   "duration": 0.9333,
+   "who": "tidecaller"
+  },
+  "tidecaller_stagger": {
+   "file": "anims.glb",
+   "clip": "tidecaller_stagger",
+   "loop": false,
+   "frames": 150,
+   "duration": 2.5,
+   "who": "tidecaller"
+  },
+  "tidecaller_death": {
+   "file": "anims.glb",
+   "clip": "tidecaller_death",
+   "loop": false,
+   "frames": 72,
+   "duration": 1.2,
+   "who": "tidecaller"
+  },
+  "tidecaller_alert": {
+   "file": "anims.glb",
+   "clip": "tidecaller_alert",
+   "loop": false,
+   "frames": 30,
+   "duration": 0.5,
+   "who": "tidecaller"
+  },
+  "warden_idle": {
+   "file": "anims.glb",
+   "clip": "warden_idle",
+   "loop": true,
+   "frames": 180,
+   "duration": 3.0,
+   "who": "warden"
+  },
+  "warden_walk": {
+   "file": "anims.glb",
+   "clip": "warden_walk",
+   "loop": true,
+   "frames": 72,
+   "duration": 1.2,
+   "speed": 2.27,
+   "who": "warden"
+  },
+  "warden_run": {
+   "file": "anims.glb",
+   "clip": "warden_run",
+   "loop": true,
+   "frames": 64,
+   "duration": 1.0667,
+   "speed": 5.12,
+   "who": "warden"
+  },
+  "warden_strafe_l": {
+   "file": "anims.glb",
+   "clip": "warden_strafe_l",
+   "loop": true,
+   "frames": 72,
+   "duration": 1.2,
+   "speed": 2.11,
+   "who": "warden"
+  },
+  "warden_strafe_r": {
+   "file": "anims.glb",
+   "clip": "warden_strafe_r",
+   "loop": true,
+   "frames": 72,
+   "duration": 1.2,
+   "speed": 2.2,
+   "who": "warden"
+  },
+  "warden_combo": {
+   "file": "anims.glb",
+   "clip": "warden_combo",
+   "loop": false,
+   "frames": 158,
+   "duration": 2.6333,
+   "contact": [
+    0.75,
+    0.85
+   ],
+   "contactFrames": [
+    45,
+    51
+   ],
+   "who": "warden",
+   "tell": 34,
+   "contact2": [
+    1.2833,
+    1.3833
+   ],
+   "contact3": [
+    1.9833,
+    2.0833
+   ],
+   "reach": 2.19,
+   "tip": [
+    [
+     45,
+     1.52,
+     1.59,
+     76
+    ],
+    [
+     46,
+     1.63,
+     1.57,
+     47
+    ],
+    [
+     47,
+     2.0,
+     1.54,
+     24
+    ],
+    [
+     48,
+     2.19,
+     1.51,
+     13
+    ],
+    [
+     49,
+     1.99,
+     1.48,
+     0
+    ],
+    [
+     50,
+     1.8,
+     1.44,
+     -20
+    ],
+    [
+     51,
+     1.76,
+     1.43,
+     -31
+    ],
+    [
+     77,
+     1.19,
+     1.7,
+     -73
+    ],
+    [
+     78,
+     1.33,
+     1.67,
+     -45
+    ],
+    [
+     79,
+     1.48,
+     1.69,
+     -24
+    ],
+    [
+     80,
+     1.64,
+     1.66,
+     -14
+    ],
+    [
+     81,
+     1.73,
+     1.56,
+     -1
+    ],
+    [
+     82,
+     1.64,
+     1.5,
+     18
+    ],
+    [
+     83,
+     1.55,
+     1.5,
+     28
+    ],
+    [
+     119,
+     0.39,
+     3.12,
+     -85
+    ],
+    [
+     120,
+     0.58,
+     2.97,
+     -39
+    ],
+    [
+     121,
+     0.96,
+     2.66,
+     -21
+    ],
+    [
+     122,
+     1.27,
+     2.34,
+     -14
+    ],
+    [
+     123,
+     1.58,
+     1.73,
+     -11
+    ],
+    [
+     124,
+     1.66,
+     0.99,
+     -10
+    ],
+    [
+     125,
+     1.55,
+     0.76,
+     -10
+    ]
+   ]
+  },
+  "warden_slam": {
+   "file": "anims.glb",
+   "clip": "warden_slam",
+   "loop": false,
+   "frames": 142,
+   "duration": 2.3667,
+   "contact": [
+    1.1333,
+    1.1833
+   ],
+   "contactFrames": [
+    68,
+    71
+   ],
+   "who": "warden",
+   "tell": 44,
+   "reach": 0.95,
+   "tip": [
+    [
+     68,
+     0.95,
+     0.34,
+     -22
+    ],
+    [
+     69,
+     0.95,
+     0.34,
+     -22
+    ],
+    [
+     70,
+     0.95,
+     0.34,
+     -22
+    ],
+    [
+     71,
+     0.95,
+     0.34,
+     -22
+    ]
+   ]
+  },
+  "warden_charge": {
+   "file": "anims.glb",
+   "clip": "warden_charge",
+   "loop": false,
+   "frames": 128,
+   "duration": 2.1333,
+   "contact": [
+    0.9,
+    1.4
+   ],
+   "contactFrames": [
+    54,
+    84
+   ],
+   "who": "warden",
+   "tell": 40,
+   "reach": 0.99,
+   "tip": [
+    [
+     54,
+     0.65,
+     0.88,
+     -103
+    ],
+    [
+     55,
+     0.59,
+     1.04,
+     -68
+    ],
+    [
+     56,
+     0.74,
+     1.23,
+     -42
+    ],
+    [
+     57,
+     0.92,
+     1.37,
+     -32
+    ],
+    [
+     58,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     59,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     60,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     61,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     62,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     63,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     64,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     65,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     66,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     67,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     68,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     69,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     70,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     71,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     72,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     73,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     74,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     75,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     76,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     77,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     78,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     79,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     80,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     81,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     82,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     83,
+     0.99,
+     1.43,
+     -29
+    ],
+    [
+     84,
+     0.99,
+     1.43,
+     -29
+    ]
+   ]
+  },
+  "warden_hurl": {
+   "file": "anims.glb",
+   "clip": "warden_hurl",
+   "loop": false,
+   "frames": 104,
+   "duration": 1.7333,
+   "contact": [
+    0.9,
+    0.9333
+   ],
+   "contactFrames": [
+    54,
+    56
+   ],
+   "who": "warden",
+   "tell": 42,
+   "pick": 18,
+   "reach": 1.46,
+   "tip": [
+    [
+     54,
+     1.41,
+     2.23,
+     -12
+    ],
+    [
+     55,
+     1.46,
+     2.08,
+     -8
+    ],
+    [
+     56,
+     1.43,
+     1.85,
+     -5
+    ]
+   ]
+  },
+  "warden_hit": {
+   "file": "anims.glb",
+   "clip": "warden_hit",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3,
+   "who": "warden"
+  },
+  "warden_hit_heavy": {
+   "file": "anims.glb",
+   "clip": "warden_hit_heavy",
+   "loop": false,
+   "frames": 27,
+   "duration": 0.45,
+   "who": "warden"
+  },
+  "warden_parried": {
+   "file": "anims.glb",
+   "clip": "warden_parried",
+   "loop": false,
+   "frames": 42,
+   "duration": 0.7,
+   "who": "warden"
+  },
+  "warden_stagger": {
+   "file": "anims.glb",
+   "clip": "warden_stagger",
+   "loop": false,
+   "frames": 230,
+   "duration": 3.8333,
+   "who": "warden"
+  },
+  "warden_down": {
+   "file": "anims.glb",
+   "clip": "warden_down",
+   "loop": false,
+   "frames": 56,
+   "duration": 0.9333,
+   "who": "warden"
+  },
+  "warden_death": {
+   "file": "anims.glb",
+   "clip": "warden_death",
+   "loop": false,
+   "frames": 100,
+   "duration": 1.6667,
+   "who": "warden"
+  },
+  "warden_alert": {
+   "file": "anims.glb",
+   "clip": "warden_alert",
+   "loop": false,
+   "frames": 34,
+   "duration": 0.5667,
+   "who": "warden"
+  },
+  "vine_idle": {
+   "file": "anims.glb",
+   "clip": "vine_idle",
+   "loop": true,
+   "frames": 80,
+   "duration": 1.3333,
+   "who": "vine"
+  },
+  "vine_walk": {
+   "file": "anims.glb",
+   "clip": "vine_walk",
+   "loop": true,
+   "frames": 80,
+   "duration": 1.3333,
+   "speed": 1.26,
+   "who": "vine"
+  },
+  "vine_run": {
+   "file": "anims.glb",
+   "clip": "vine_run",
+   "loop": true,
+   "frames": 54,
+   "duration": 0.9,
+   "speed": 1.86,
+   "who": "vine"
+  },
+  "vine_strafe_l": {
+   "file": "anims.glb",
+   "clip": "vine_strafe_l",
+   "loop": true,
+   "frames": 80,
+   "duration": 1.3333,
+   "speed": 1.15,
+   "who": "vine"
+  },
+  "vine_strafe_r": {
+   "file": "anims.glb",
+   "clip": "vine_strafe_r",
+   "loop": true,
+   "frames": 80,
+   "duration": 1.3333,
+   "speed": 1.23,
+   "who": "vine"
+  },
+  "vine_sweep": {
+   "file": "anims.glb",
+   "clip": "vine_sweep",
+   "loop": false,
+   "frames": 116,
+   "duration": 1.9333,
+   "contact": [
+    0.8667,
+    0.9667
+   ],
+   "contactFrames": [
+    52,
+    58
+   ],
+   "who": "vine",
+   "tell": 40,
+   "reach": 2.15,
+   "tip": [
+    [
+     52,
+     1.02,
+     1.67,
+     -88
+    ],
+    [
+     53,
+     1.44,
+     1.63,
+     -56
+    ],
+    [
+     54,
+     1.83,
+     1.36,
+     -34
+    ],
+    [
+     55,
+     2.08,
+     1.07,
+     -14
+    ],
+    [
+     56,
+     2.15,
+     0.7,
+     5
+    ],
+    [
+     57,
+     2.14,
+     0.7,
+     9
+    ],
+    [
+     58,
+     2.13,
+     0.7,
+     13
+    ]
+   ]
+  },
+  "vine_grab": {
+   "file": "anims.glb",
+   "clip": "vine_grab",
+   "loop": false,
+   "frames": 104,
+   "duration": 1.7333,
+   "contact": [
+    0.4,
+    0.4333
+   ],
+   "contactFrames": [
+    24,
+    26
+   ],
+   "who": "vine",
+   "tell": 18
+  },
+  "vine_alert": {
+   "file": "anims.glb",
+   "clip": "vine_alert",
+   "loop": false,
+   "frames": 40,
+   "duration": 0.6667,
+   "who": "vine"
+  },
+  "vine_hit": {
+   "file": "anims.glb",
+   "clip": "vine_hit",
+   "loop": false,
+   "frames": 18,
+   "duration": 0.3,
+   "who": "vine"
+  },
+  "vine_hit_heavy": {
+   "file": "anims.glb",
+   "clip": "vine_hit_heavy",
+   "loop": false,
+   "frames": 27,
+   "duration": 0.45,
+   "who": "vine"
+  },
+  "vine_parried": {
+   "file": "anims.glb",
+   "clip": "vine_parried",
+   "loop": false,
+   "frames": 42,
+   "duration": 0.7,
+   "who": "vine"
+  },
+  "vine_down": {
+   "file": "anims.glb",
+   "clip": "vine_down",
+   "loop": false,
+   "frames": 56,
+   "duration": 0.9333,
+   "who": "vine"
+  },
+  "vine_stagger": {
+   "file": "anims.glb",
+   "clip": "vine_stagger",
+   "loop": false,
+   "frames": 170,
+   "duration": 2.8333,
+   "who": "vine"
+  },
+  "vine_death": {
+   "file": "anims.glb",
+   "clip": "vine_death",
+   "loop": false,
+   "frames": 84,
+   "duration": 1.4,
+   "who": "vine"
+  }
+ }
+}

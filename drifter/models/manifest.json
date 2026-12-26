@@ -1,0 +1,913 @@
+{
+ "version": 1,
+ "note": "顶点色 COLOR_0：R 环境光遮蔽，G 风摆权重，B 随机相位；不要直接乘到底色。单位米，+Y 向上。",
+ "assets": {
+  "cliff_a": {
+   "file": "cliff_a.glb",
+   "radius": 3.41,
+   "height": 5.91,
+   "kind": "rock",
+   "wind": false,
+   "detailScale": 13,
+   "lods": [
+    {
+     "node": "cliff_a_LOD0",
+     "tris": 5900
+    },
+    {
+     "node": "cliff_a_LOD1",
+     "tris": 1900
+    },
+    {
+     "node": "cliff_a_LOD2",
+     "tris": 520
+    }
+   ],
+   "bbox": {
+    "min": [
+     -4.987,
+     -0.895,
+     -2.985
+    ],
+    "max": [
+     4.751,
+     5.906,
+     3.333
+    ]
+   }
+  },
+  "cliff_b": {
+   "file": "cliff_b.glb",
+   "radius": 2.43,
+   "height": 7.77,
+   "kind": "rock",
+   "wind": false,
+   "detailScale": 13,
+   "lods": [
+    {
+     "node": "cliff_b_LOD0",
+     "tris": 5900
+    },
+    {
+     "node": "cliff_b_LOD1",
+     "tris": 1900
+    },
+    {
+     "node": "cliff_b_LOD2",
+     "tris": 520
+    }
+   ],
+   "bbox": {
+    "min": [
+     -3.021,
+     -0.895,
+     -2.993
+    ],
+    "max": [
+     2.886,
+     7.768,
+     2.515
+    ]
+   }
+  },
+  "rock_m1": {
+   "file": "rocks_m.glb",
+   "radius": 0.82,
+   "height": 1.06,
+   "kind": "rock",
+   "wind": false,
+   "detailScale": 8,
+   "lods": [
+    {
+     "node": "rock_m1_LOD0",
+     "tris": 1948
+    },
+    {
+     "node": "rock_m1_LOD1",
+     "tris": 642
+    },
+    {
+     "node": "rock_m1_LOD2",
+     "tris": 194
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.045,
+     -0.396,
+     -0.858
+    ],
+    "max": [
+     1.1,
+     1.064,
+     0.876
+    ]
+   }
+  },
+  "rock_m2": {
+   "file": "rocks_m.glb",
+   "radius": 1.05,
+   "height": 0.9,
+   "kind": "rock",
+   "wind": false,
+   "detailScale": 8,
+   "lods": [
+    {
+     "node": "rock_m2_LOD0",
+     "tris": 1950
+    },
+    {
+     "node": "rock_m2_LOD1",
+     "tris": 642
+    },
+    {
+     "node": "rock_m2_LOD2",
+     "tris": 194
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.512,
+     -0.395,
+     -0.956
+    ],
+    "max": [
+     1.333,
+     0.899,
+     1.163
+    ]
+   }
+  },
+  "rock_m3": {
+   "file": "rocks_m.glb",
+   "radius": 0.71,
+   "height": 1.46,
+   "kind": "rock",
+   "wind": false,
+   "detailScale": 8,
+   "lods": [
+    {
+     "node": "rock_m3_LOD0",
+     "tris": 1950
+    },
+    {
+     "node": "rock_m3_LOD1",
+     "tris": 642
+    },
+    {
+     "node": "rock_m3_LOD2",
+     "tris": 194
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.948,
+     -0.397,
+     -0.769
+    ],
+    "max": [
+     0.826,
+     1.458,
+     0.812
+    ]
+   }
+  },
+  "rock_small": {
+   "file": "rocks_m.glb",
+   "radius": 0.78,
+   "height": 0.31,
+   "kind": "rock",
+   "wind": false,
+   "detailScale": 8,
+   "lods": [
+    {
+     "node": "rock_small_LOD0",
+     "tris": 1300
+    },
+    {
+     "node": "rock_small_LOD1",
+     "tris": 428
+    },
+    {
+     "node": "rock_small_LOD2",
+     "tris": 130
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.759,
+     -0.119,
+     -0.978
+    ],
+    "max": [
+     1.075,
+     0.313,
+     0.871
+    ]
+   }
+  },
+  "tree_oak": {
+   "file": "trees.glb",
+   "radius": 0.42,
+   "height": 2.91,
+   "kind": "tree",
+   "wind": true,
+   "crown": {
+    "center": [
+     0.02,
+     3.86,
+     0.04
+    ]
+   },
+   "lods": [
+    {
+     "node": "tree_oak_LOD0",
+     "tris": 11932
+    },
+    {
+     "node": "tree_oak_LOD1",
+     "tris": 3358
+    },
+    {
+     "node": "tree_oak_LOD2",
+     "tris": 924
+    }
+   ],
+   "bbox": {
+    "min": [
+     -3.296,
+     -0.258,
+     -3.523
+    ],
+    "max": [
+     3.118,
+     7.109,
+     3.731
+    ]
+   }
+  },
+  "tree_cherry": {
+   "file": "trees.glb",
+   "radius": 0.3,
+   "height": 2.3,
+   "kind": "tree",
+   "wind": true,
+   "crown": {
+    "center": [
+     -0.42,
+     2.73,
+     -0.21
+    ]
+   },
+   "lods": [
+    {
+     "node": "tree_cherry_LOD0",
+     "tris": 10600
+    },
+    {
+     "node": "tree_cherry_LOD1",
+     "tris": 2856
+    },
+    {
+     "node": "tree_cherry_LOD2",
+     "tris": 734
+    }
+   ],
+   "bbox": {
+    "min": [
+     -4.045,
+     -0.268,
+     -3.066
+    ],
+    "max": [
+     3.741,
+     5.012,
+     3.021
+    ]
+   }
+  },
+  "tree_pine": {
+   "file": "trees.glb",
+   "radius": 0.34,
+   "height": 2.22,
+   "kind": "tree",
+   "wind": true,
+   "crown": {
+    "center": [
+     0.95,
+     3.39,
+     -0.17
+    ]
+   },
+   "lods": [
+    {
+     "node": "tree_pine_LOD0",
+     "tris": 10592
+    },
+    {
+     "node": "tree_pine_LOD1",
+     "tris": 2984
+    },
+    {
+     "node": "tree_pine_LOD2",
+     "tris": 818
+    }
+   ],
+   "bbox": {
+    "min": [
+     -2.728,
+     -0.254,
+     -2.65
+    ],
+    "max": [
+     4.1,
+     6.838,
+     1.817
+    ]
+   }
+  },
+  "fern": {
+   "file": "plants.glb",
+   "radius": 0.5,
+   "height": 0.6,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "fern_LOD0",
+     "tris": 420
+    },
+    {
+     "node": "fern_LOD1",
+     "tris": 80
+    },
+    {
+     "node": "fern_LOD2",
+     "tris": 36
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.805,
+     -0.118,
+     -0.898
+    ],
+    "max": [
+     0.826,
+     0.361,
+     0.934
+    ]
+   }
+  },
+  "shrub_a": {
+   "file": "plants.glb",
+   "radius": 0.7,
+   "height": 1,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "shrub_a_LOD0",
+     "tris": 1392
+    },
+    {
+     "node": "shrub_a_LOD1",
+     "tris": 426
+    },
+    {
+     "node": "shrub_a_LOD2",
+     "tris": 98
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.01,
+     -0.075,
+     -0.876
+    ],
+    "max": [
+     0.715,
+     1.149,
+     0.728
+    ]
+   }
+  },
+  "shrub_b": {
+   "file": "plants.glb",
+   "radius": 0.7,
+   "height": 1,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "shrub_b_LOD0",
+     "tris": 1488
+    },
+    {
+     "node": "shrub_b_LOD1",
+     "tris": 426
+    },
+    {
+     "node": "shrub_b_LOD2",
+     "tris": 90
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.898,
+     -0.075,
+     -0.959
+    ],
+    "max": [
+     0.845,
+     1.133,
+     0.865
+    ]
+   }
+  },
+  "flower_daisy": {
+   "file": "plants.glb",
+   "radius": 0.1,
+   "height": 0.4,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "flower_daisy_LOD0",
+     "tris": 1088
+    },
+    {
+     "node": "flower_daisy_LOD1",
+     "tris": 244
+    },
+    {
+     "node": "flower_daisy_LOD2",
+     "tris": 114
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.236,
+     -0.023,
+     -0.247
+    ],
+    "max": [
+     0.282,
+     0.45,
+     0.308
+    ]
+   }
+  },
+  "flower_lupin": {
+   "file": "plants.glb",
+   "radius": 0.1,
+   "height": 0.6,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "flower_lupin_LOD0",
+     "tris": 1450
+    },
+    {
+     "node": "flower_lupin_LOD1",
+     "tris": 300
+    },
+    {
+     "node": "flower_lupin_LOD2",
+     "tris": 138
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.254,
+     -0.008,
+     -0.258
+    ],
+    "max": [
+     0.218,
+     0.694,
+     0.248
+    ]
+   }
+  },
+  "flower_poppy": {
+   "file": "plants.glb",
+   "radius": 0.1,
+   "height": 0.45,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "flower_poppy_LOD0",
+     "tris": 788
+    },
+    {
+     "node": "flower_poppy_LOD1",
+     "tris": 270
+    },
+    {
+     "node": "flower_poppy_LOD2",
+     "tris": 116
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.273,
+     -0.009,
+     -0.27
+    ],
+    "max": [
+     0.341,
+     0.537,
+     0.271
+    ]
+   }
+  },
+  "reed": {
+   "file": "plants.glb",
+   "radius": 0.15,
+   "height": 1.8,
+   "kind": "plant",
+   "wind": true,
+   "lods": [
+    {
+     "node": "reed_LOD0",
+     "tris": 982
+    },
+    {
+     "node": "reed_LOD1",
+     "tris": 276
+    },
+    {
+     "node": "reed_LOD2",
+     "tris": 100
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.449,
+     0,
+     -0.48
+    ],
+    "max": [
+     0.456,
+     2.047,
+     0.529
+    ]
+   }
+  },
+  "log": {
+   "file": "plants.glb",
+   "radius": 0.4,
+   "height": 0.45,
+   "kind": "prop",
+   "wind": false,
+   "lods": [
+    {
+     "node": "log_LOD0",
+     "tris": 252
+    },
+    {
+     "node": "log_LOD1",
+     "tris": 116
+    },
+    {
+     "node": "log_LOD2",
+     "tris": 52
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.856,
+     -0.013,
+     -0.261
+    ],
+    "max": [
+     0.856,
+     0.661,
+     0.262
+    ]
+   }
+  },
+  "driftwood": {
+   "file": "plants.glb",
+   "radius": 0.4,
+   "height": 0.4,
+   "kind": "prop",
+   "wind": false,
+   "lods": [
+    {
+     "node": "driftwood_LOD0",
+     "tris": 1520
+    },
+    {
+     "node": "driftwood_LOD1",
+     "tris": 544
+    },
+    {
+     "node": "driftwood_LOD2",
+     "tris": 282
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.597,
+     -0.185,
+     -0.475
+    ],
+    "max": [
+     1.294,
+     0.719,
+     0.426
+    ]
+   }
+  },
+  "hut": {
+   "file": "props.glb",
+   "radius": 2.7,
+   "height": 4.6,
+   "kind": "prop",
+   "wind": false,
+   "front": "+Z",
+   "smoke": [
+    1.05,
+    5.1,
+    -1.25
+   ],
+   "lamp": [
+    -0.62,
+    2.4,
+    2.6
+   ],
+   "lods": [
+    {
+     "node": "hut_LOD0",
+     "tris": 14936
+    },
+    {
+     "node": "hut_LOD1",
+     "tris": 5626
+    },
+    {
+     "node": "hut_LOD2",
+     "tris": 1170
+    }
+   ],
+   "bbox": {
+    "min": [
+     -2.88,
+     -0.351,
+     -2.915
+    ],
+    "max": [
+     2.878,
+     5.496,
+     3.4
+    ]
+   }
+  },
+  "jetty": {
+   "file": "props.glb",
+   "radius": 1,
+   "height": 1,
+   "kind": "prop",
+   "wind": false,
+   "origin": "水面高度，岸端在 z=0，朝 +Z 伸 18 m，桥面高 0.98 m",
+   "deck": 0.98,
+   "length": 18,
+   "lods": [
+    {
+     "node": "jetty_LOD0",
+     "tris": 11428
+    },
+    {
+     "node": "jetty_LOD1",
+     "tris": 3912
+    },
+    {
+     "node": "jetty_LOD2",
+     "tris": 900
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.385,
+     -3.204,
+     -0.3
+    ],
+    "max": [
+     1.375,
+     3.109,
+     18.08
+    ]
+   }
+  },
+  "boat": {
+   "file": "props.glb",
+   "radius": 1.2,
+   "height": 0.7,
+   "kind": "prop",
+   "wind": false,
+   "origin": "水线，船头朝 +Z",
+   "front": "+Z",
+   "lods": [
+    {
+     "node": "boat_LOD0",
+     "tris": 5430
+    },
+    {
+     "node": "boat_LOD1",
+     "tris": 1690
+    },
+    {
+     "node": "boat_LOD2",
+     "tris": 426
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.821,
+     -0.275,
+     -2.067
+    ],
+    "max": [
+     0.821,
+     0.965,
+     2.275
+    ]
+   }
+  },
+  "barrel": {
+   "file": "props.glb",
+   "radius": 0.35,
+   "height": 0.95,
+   "kind": "prop",
+   "wind": false,
+   "lods": [
+    {
+     "node": "barrel_LOD0",
+     "tris": 828
+    },
+    {
+     "node": "barrel_LOD1",
+     "tris": 480
+    },
+    {
+     "node": "barrel_LOD2",
+     "tris": 314
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.345,
+     0,
+     -0.34
+    ],
+    "max": [
+     0.345,
+     0.955,
+     0.34
+    ]
+   }
+  },
+  "crate": {
+   "file": "props.glb",
+   "radius": 0.45,
+   "height": 0.5,
+   "kind": "prop",
+   "wind": false,
+   "lods": [
+    {
+     "node": "crate_LOD0",
+     "tris": 1450
+    },
+    {
+     "node": "crate_LOD1",
+     "tris": 380
+    },
+    {
+     "node": "crate_LOD2",
+     "tris": 74
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.381,
+     0,
+     -0.291
+    ],
+    "max": [
+     0.408,
+     0.533,
+     0.291
+    ]
+   }
+  },
+  "net": {
+   "file": "props.glb",
+   "radius": 0.9,
+   "height": 1.6,
+   "kind": "prop",
+   "wind": false,
+   "lods": [
+    {
+     "node": "net_LOD0",
+     "tris": 1964
+    },
+    {
+     "node": "net_LOD1",
+     "tris": 646
+    },
+    {
+     "node": "net_LOD2",
+     "tris": 144
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.301,
+     -0.302,
+     -0.528
+    ],
+    "max": [
+     1.322,
+     1.725,
+     0.272
+    ]
+   }
+  },
+  "fence": {
+   "file": "props.glb",
+   "radius": 0.9,
+   "height": 1,
+   "kind": "prop",
+   "wind": false,
+   "lods": [
+    {
+     "node": "fence_LOD0",
+     "tris": 1632
+    },
+    {
+     "node": "fence_LOD1",
+     "tris": 684
+    },
+    {
+     "node": "fence_LOD2",
+     "tris": 72
+    }
+   ],
+   "bbox": {
+    "min": [
+     -1.122,
+     -0.351,
+     -0.076
+    ],
+    "max": [
+     1.122,
+     1.024,
+     0.129
+    ]
+   }
+  },
+  "lantern": {
+   "file": "lantern.glb",
+   "radius": 0.36,
+   "height": 1.7,
+   "kind": "prop",
+   "wind": false,
+   "glow": [
+    0,
+    1.08,
+    0
+   ],
+   "detailScale": 3,
+   "lods": [
+    {
+     "node": "lantern_LOD0",
+     "tris": 3470
+    },
+    {
+     "node": "lantern_LOD1",
+     "tris": 1164
+    },
+    {
+     "node": "lantern_LOD2",
+     "tris": 370
+    }
+   ],
+   "bbox": {
+    "min": [
+     -0.381,
+     -0.104,
+     -0.365
+    ],
+    "max": [
+     0.365,
+     1.723,
+     0.381
+    ]
+   }
+  }
+ }
+}
